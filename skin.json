@@ -1,0 +1,18 @@
+{
+  "id": "mirror-tides",
+  "name": "镜海双生",
+  "nameEn": "Mirror Tides",
+  "tagline": "浅色时蓝发人鱼的潮光在上半区发亮；深色时翻转镜面，让橘发少女的暮色上半区发亮，左侧栏整列统一为下半区的暖栗棕",
+  "taglineEn": "Light lights the upper blue-haired tide half; dark flips the mirror, lights the upper orange-haired dusk half and turns the left rail into frosted dusk glass.",
+  "description": "以用户提供的镜面双生插画为壁纸。浅色模式保持原构图：上半区蓝发人鱼与潮光清透发亮，下半区橘发少女被压暗并柔化退后，界面使用冰蓝、月白与湖水蓝；深色模式将画面旋转 180°，让橘发少女与暮色位于上半区并提亮，蓝发人鱼沉入下半区深蓝，对话框和全部语义色取自杏桃橘、烤栗棕与暖可可；左侧会话栏整列以下半区的暖栗棕为准，从顶到底统一为稳定的暖栗棕雾面色，只保留极淡的暖光与星屑，不再透出蓝紫或靛蓝底色。",
+  "tags": ["anime", "duality", "mirror", "sunset", "ocean", "wallpaper", "glass"],
+  "accent": "#ffb07e",
+  "bodyAttr": "data-dsh-mirror-tides",
+  "dshCompatibility": "0.3.0rc2",
+  "package": "@local/mirror-tides-skin",
+  "wiring": {
+    "id": "ui-skin-mirror-tides",
+    "bundleWired": false
+  },
+  "order": 31
+}

@@ -1,0 +1,3 @@
+- insert:
+    - id: ui-skin-mirror-tides
+      name: '@local/mirror-tides-skin'

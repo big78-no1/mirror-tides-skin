@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="mt-cool" x1="9" y1="7" x2="29" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9F1FF"/>
+      <stop offset="0.55" stop-color="#6AB9FF"/>
+      <stop offset="1" stop-color="#4D6DEB"/>
+    </linearGradient>
+    <linearGradient id="mt-warm" x1="7" y1="4" x2="26" y2="23" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE1A8"/>
+      <stop offset="0.48" stop-color="#FFA58D"/>
+      <stop offset="1" stop-color="#E66E9A"/>
+    </linearGradient>
+    <linearGradient id="mt-glass" x1="5" y1="29" x2="31" y2="9" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.25"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFE8BF" stop-opacity="0.65"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="14" fill="url(#mt-cool)"/>
+  <path d="M4 18a14 14 0 0 1 28 0c-4.5 2.9-8-2.4-13.7 1.2C12.8 22.8 8.8 21.7 4 18Z" fill="url(#mt-warm)"/>
+  <path d="M5.4 25.2C13 20.5 23.3 19 31 10.8" stroke="url(#mt-glass)" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M11.7 9.1c.36 2.85 1.95 4.44 4.8 4.8-2.85.36-4.44 1.95-4.8 4.8-.36-2.85-1.95-4.44-4.8-4.8 2.85-.36 4.44-1.95 4.8-4.8Z" fill="#FFF8E9"/>
+  <circle cx="25.4" cy="25.6" r="1.8" fill="#ECFBFF" fill-opacity="0.9"/>
+  <circle cx="28.1" cy="21.6" r="0.9" fill="#ECFBFF" fill-opacity="0.75"/>
+  <circle cx="20.7" cy="29.3" r="0.7" fill="#ECFBFF" fill-opacity="0.72"/>
+</svg>
