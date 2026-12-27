@@ -3,14 +3,20 @@
  *
  * Serves the two mode-specific artworks bundled with the skin over same-origin
  * routes. Nothing is fetched from the network and nothing is written to disk.
- * Artwork revision 4: mode-aware host/guest compositions from the new mirror
- * illustration. Asset bytes are read from disk on each request (they are tiny
- * WebPs), so swapping a wallpaper never serves a stale in-memory copy.
+ * Artwork revision 5: light mode keeps the tide-v4 composition; dark mode uses
+ * the pastel dusk illustration, graded so the warm upper half stays luminous
+ * while the cool lower half recedes into deep indigo. Asset bytes are read
+ * from disk on each request, so a wallpaper change never serves a stale
+ * in-memory copy.
  */
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
 const ROUTES = [
+  {
+    path: '/skin-assets/mirror-tides/dusk-v5.webp',
+    file: new URL('./assets/dusk-v5.webp', import.meta.url),
+  },
   {
     path: '/skin-assets/mirror-tides/dusk-v4.webp',
     file: new URL('./assets/dusk.webp', import.meta.url),
