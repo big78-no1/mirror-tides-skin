@@ -1,8 +1,8 @@
 {
   "name": "@local/mirror-tides-skin",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
-  "description": "镜海双生 — a dual-world DSH chat skin: light mode lights the upper blue-haired tide half; dark mode brings a pastel twilight mirror with a luminous upper half, deep indigo lower half and a twilight-mauve interface sampled from the artwork.",
+  "description": "镜海双生 — a dual-world DSH chat skin: light mode lights the upper blue-haired tide half; dark mode brings a brighter pastel twilight mirror with a luminous rose-lit upper half, deep indigo lower half and a dusty rose-mauve interface sampled from the artwork.",
   "type": "module",
   "engines": {
     "dsh": "^0.3.0-rc.2"

@@ -6,88 +6,88 @@ window.__ModuleLoader__.load({
 
     const SOURCE = 'mirror-tides-skin';
     const BODY_ATTR = 'data-dsh-mirror-tides';
-    const DUSK_URL = new URL('skin-assets/mirror-tides/dusk-v5.webp', document.baseURI).href;
+    const DUSK_URL = new URL('skin-assets/mirror-tides/dusk-v6.webp', document.baseURI).href;
     const TIDE_URL = new URL('skin-assets/mirror-tides/tide-v4.webp', document.baseURI).href;
 
     // Two temperaments sharing one set of DSH design tokens.
     // Each tuple is [light mode (cool tide blue), dark mode (twilight mauve)].
     const TOKENS = {
-      '--dsw-alias-bg-base': ['#e1f1ff', '#1b1a2e'],
-      '--dsw-alias-bg-layer-1': ['#f0f8ff', '#28243d'],
-      '--dsw-alias-bg-layer-2': ['#d6eaff', '#342e4b'],
-      '--dsw-alias-bg-layer-3': ['#c4e0fd', '#423a5b'],
-      '--dsw-alias-bg-overlay': ['#f3faff', '#2f2a45'],
-      '--dsw-alias-border-l1': ['rgba(24, 88, 152, 0.16)', 'rgba(244, 200, 220, 0.14)'],
-      '--dsw-alias-border-l2': ['rgba(24, 88, 152, 0.30)', 'rgba(244, 200, 220, 0.28)'],
+      '--dsw-alias-bg-base': ['#e1f1ff', '#211a29'],
+      '--dsw-alias-bg-layer-1': ['#f0f8ff', '#2e2435'],
+      '--dsw-alias-bg-layer-2': ['#d6eaff', '#3c2d40'],
+      '--dsw-alias-bg-layer-3': ['#c4e0fd', '#4b3648'],
+      '--dsw-alias-bg-overlay': ['#f3faff', '#382b3d'],
+      '--dsw-alias-border-l1': ['rgba(24, 88, 152, 0.16)', 'rgba(250, 198, 216, 0.14)'],
+      '--dsw-alias-border-l2': ['rgba(24, 88, 152, 0.30)', 'rgba(250, 198, 216, 0.28)'],
       '--dsw-alias-brand-primary': ['#1a70c4', '#ffb3ac'],
       '--dsw-alias-brand-text': ['#10395c', '#fff0ec'],
       '--dsw-alias-label-primary': ['#12324f', '#fff0ec'],
-      '--dsw-alias-label-secondary': ['#355d82', '#e6cfdb'],
-      '--dsw-alias-label-tertiary': ['#3f6489', '#ceb8d4'],
-      '--dsw-alias-label-caption': ['#45698e', '#c0adce'],
+      '--dsw-alias-label-secondary': ['#355d82', '#f0d6dd'],
+      '--dsw-alias-label-tertiary': ['#3f6489', '#d9bfcb'],
+      '--dsw-alias-label-caption': ['#45698e', '#ccb3c2'],
       '--dsw-alias-label-primary-bluish': ['#1869b5', '#ffc1c5'],
-      '--dsw-alias-label-primary-dimmed': ['#2b5479', '#f0d6e2'],
+      '--dsw-alias-label-primary-dimmed': ['#2b5479', '#f1d6de'],
       '--dsw-alias-label-deep-diving': ['#1765a8', '#ffb3c0'],
       '--dsw-alias-label-deep-diving-shimmer': [
         'color-mix(in srgb, #4c9de0 32%, #dcefff)',
-        'color-mix(in srgb, #ffb3c8 38%, #2f2945)',
+        'color-mix(in srgb, #ffb3c8 38%, #33283a)',
       ],
       '--dsw-alias-state-error-primary': ['#b13d4e', '#f39b9e'],
-      '--dsw-alias-state-idle-primary': ['#7590b5', '#b4a4c7'],
+      '--dsw-alias-state-idle-primary': ['#7590b5', '#c0aab8'],
       '--dsw-alias-state-success-primary': ['#237c7c', '#9dd3b5'],
       '--dsw-alias-state-warn-primary': ['#94611a', '#f4cfa0'],
       '--dsw-alias-state-business-primary': ['#1a70c4', '#ffb3ac'],
-      '--dsw-alias-state-business-tertiary': ['#c5e3ff', '#503e5a'],
+      '--dsw-alias-state-business-tertiary': ['#c5e3ff', '#5b3e51'],
       '--dsw-alias-link': ['#0e63b4', '#ffbec6'],
       '--dsw-alias-brand-primary-new-colorprimary-new-color': ['#1a70c4', '#ffb3ac'],
-      '--dsw-alias-appearance-selected-fill': ['#bfe0ff', '#51405e'],
+      '--dsw-alias-appearance-selected-fill': ['#bfe0ff', '#5f3f51'],
       '--dsw-alias-appearance-selected-border': ['#1a70c4', '#f5b6bd'],
-      '--dsw-alias-bg-module-platform': ['#cfe7ff', '#332c49'],
+      '--dsw-alias-bg-module-platform': ['#cfe7ff', '#3c2b3c'],
       '--dsw-alias-interactive-bg-hover': ['rgba(24, 104, 190, 0.09)', 'rgba(255, 179, 190, 0.10)'],
       '--dsw-alias-interactive-bg-active': ['rgba(24, 104, 190, 0.16)', 'rgba(255, 179, 190, 0.18)'],
-      '--dsw-alias-interactive-bg-hover-solid': ['#c4e1fd', '#443a59'],
+      '--dsw-alias-interactive-bg-hover-solid': ['#c4e1fd', '#4d3948'],
       '--dsw-alias-button-info-fill': ['#1a72c7', '#9c5570'],
       '--dsw-alias-button-info-hover': ['#145ca8', '#8d4c66'],
-      '--dsw-alias-button-ghost-active-fill': ['#bfe0ff', '#4b3c5c'],
-      '--dsw-alias-button-ghost-active-hover': ['#acd6ff', '#594869'],
+      '--dsw-alias-button-ghost-active-fill': ['#bfe0ff', '#583c4c'],
+      '--dsw-alias-button-ghost-active-hover': ['#acd6ff', '#674755'],
       '--dsw-alias-button-ghost-active-border': ['#1a70c4', '#f5b6bd'],
-      '--dsw-alias-button-elevated-fill': ['#eff9ff', '#3a3354'],
-      '--dsw-alias-button-floating-fill': ['#ecf7ff', '#3b3355'],
-      '--dsw-alias-button-floating-hover': ['#d3eaff', '#4a4064'],
+      '--dsw-alias-button-elevated-fill': ['#eff9ff', '#413042'],
+      '--dsw-alias-button-floating-fill': ['#ecf7ff', '#433044'],
+      '--dsw-alias-button-floating-hover': ['#d3eaff', '#553b4e'],
       '--dsw-alias-button-primary-hover': ['#145ca8', '#ffd2cb'],
-      '--dsw-alias-button-primary-dimmed': ['#b3d6f5', '#6d5877'],
-      '--dsw-alias-menu-icon': ['#2f5e8c', '#e9cfdb'],
-      '--dsw-alias-card-fill': ['#eef7ff', '#2a2540'],
-      '--dsw-alias-card-fill-hover': ['#dcefff', '#38314e'],
-      '--dsw-alias-markdown-placeholder': ['#e1f1ff', '#2b2640'],
-      '--dsw-alias-markdown-code-block': ['#eff9ff', '#17172b'],
-      '--dsw-alias-markdown-code-block-banner': ['#cfe8ff', '#24223a'],
-      '--dsw-alias-markdown-inline-code': ['#c9e5ff', '#2d2946'],
-      '--dsw-alias-markdown-citation': ['#d6ebff', '#332e4c'],
-      '--dsw-alias-markdown-tag': ['#c7e4ff', '#3d3558'],
-      '--dsw-alias-scrollbar-bg-l1': ['#b8d8f7', '#514866'],
-      '--dsw-alias-scrollbar-bg-l2': ['#a9cff2', '#423a57'],
-      '--dsw-alias-scrollbar-hover-l1': ['#8bbcdf', '#6f5f85'],
-      '--dsw-alias-scrollbar-hover-l2': ['#7aafd5', '#5e5075'],
-      '--dsw-alias-toast-bg': ['#163c63', '#362c4a'],
+      '--dsw-alias-button-primary-dimmed': ['#b3d6f5', '#775166'],
+      '--dsw-alias-menu-icon': ['#2f5e8c', '#efd1da'],
+      '--dsw-alias-card-fill': ['#eef7ff', '#312535'],
+      '--dsw-alias-card-fill-hover': ['#dcefff', '#3f2c3c'],
+      '--dsw-alias-markdown-placeholder': ['#e1f1ff', '#322536'],
+      '--dsw-alias-markdown-code-block': ['#eff9ff', '#1c1524'],
+      '--dsw-alias-markdown-code-block-banner': ['#cfe8ff', '#2b1e2a'],
+      '--dsw-alias-markdown-inline-code': ['#c9e5ff', '#332333'],
+      '--dsw-alias-markdown-citation': ['#d6ebff', '#392936'],
+      '--dsw-alias-markdown-tag': ['#c7e4ff', '#48303f'],
+      '--dsw-alias-scrollbar-bg-l1': ['#b8d8f7', '#573f4f'],
+      '--dsw-alias-scrollbar-bg-l2': ['#a9cff2', '#493343'],
+      '--dsw-alias-scrollbar-hover-l1': ['#8bbcdf', '#77576a'],
+      '--dsw-alias-scrollbar-hover-l2': ['#7aafd5', '#684a5e'],
+      '--dsw-alias-toast-bg': ['#163c63', '#402b3b'],
       '--dsw-alias-toast-label': ['#f2faff', '#fff0ec'],
       '--dsw-alias-toast-action': ['#9bdcff', '#ffc5c9'],
-      '--dsw-alias-tooltip-bg': ['#163a60', '#2f2a47'],
+      '--dsw-alias-tooltip-bg': ['#163a60', '#392938'],
       '--dsw-alias-tooltip-label': ['#f2faff', '#fff3ef'],
       '--dsw-alias-chart-messages': ['#1a70c4', '#ffb3ac'],
       '--dsw-alias-chart-tools': ['#6b70c8', '#ddc095'],
-      '--dsw-alias-chart-system': ['#7595b5', '#b6a7c8'],
+      '--dsw-alias-chart-system': ['#7595b5', '#c4a9b6'],
       '--dsw-alias-trajectory-accent': ['#1a70c4', '#ffb3ac'],
-      '--dsw-specific-bubble': ['#a3d3ff', '#955a7a'],
-      '--dsw-specific-bubble-highlight': ['#7fbdfb', '#ad6d8e'],
-      '--dsw-specific-input-major': ['#eff9ff', '#28223d'],
-      '--dsw-specific-selector': ['#cbe6ff', '#382e4c'],
-      '--dsw-specific-sidebar-fill': ['#cfe6ff', '#4b3d57'],
-      '--dsw-specific-sidebar-nav-item-active': ['#b4d9ff', '#5c4a6c'],
+      '--dsw-specific-bubble': ['#a3d3ff', '#9b5677'],
+      '--dsw-specific-bubble-highlight': ['#7fbdfb', '#b46d90'],
+      '--dsw-specific-input-major': ['#eff9ff', '#322233'],
+      '--dsw-specific-selector': ['#cbe6ff', '#432c3d'],
+      '--dsw-specific-sidebar-fill': ['#cfe6ff', '#5a3e4e'],
+      '--dsw-specific-sidebar-nav-item-active': ['#b4d9ff', '#6a4a5d'],
       '--dsw-specific-sidebar-nav-item-active-accent': ['#1a70c4', '#ffb8c0'],
       '--dsw-specific-tip': ['#d3eaff', '#392f51'],
       '--dsw-specific-menu': ['rgba(244, 250, 255, 0.96)', 'rgba(45, 39, 67, 0.95)'],
-      '--dsw-alias-menu-group-header-fill': ['rgba(213, 235, 255, 0.96)', 'rgba(43, 36, 62, 0.97)'],
+      '--dsw-alias-menu-group-header-fill': ['rgba(213, 235, 255, 0.96)', 'rgba(49, 35, 49, 0.97)'],
     };
 
     const tokenOverrides = {};
@@ -128,26 +128,26 @@ body[${BODY_ATTR}] {
 
 body[${BODY_ATTR}][data-ds-dark-theme] {
   --mirror-wallpaper: url("${DUSK_URL}");
-  --mirror-base: #1b1a2e;
-  --mirror-header-fade: rgba(27, 24, 44, 0.84);
-  --mirror-side-veil: rgba(25, 22, 42, 0.52);
-  --mirror-side-veil-mid: rgba(25, 22, 42, 0.26);
-  --mirror-column-wash: linear-gradient(180deg, rgba(24, 21, 44, 0.14) 0%, rgba(24, 21, 44, 0.07) 46%, rgba(20, 20, 43, 0.18) 100%);
-  --mirror-footer-fade: rgba(21, 21, 43, 0.30);
-  --mirror-card-bg: linear-gradient(145deg, rgba(128, 88, 114, 0.86), rgba(54, 45, 78, 0.92));
-  --mirror-card-border: rgba(250, 203, 197, 0.46);
-  --mirror-card-border-focus: rgba(255, 224, 214, 0.82);
-  --mirror-card-shadow: 0 16px 42px rgba(10, 8, 24, 0.38), 0 2px 8px rgba(10, 8, 24, 0.18), inset 0 1px rgba(255, 235, 235, 0.15);
-  --mirror-focus-ring: rgba(244, 171, 186, 0.26);
-  --mirror-bubble-bg: linear-gradient(135deg, rgba(157, 94, 125, 0.88), rgba(79, 59, 103, 0.92));
-  --mirror-bubble-border: rgba(248, 197, 214, 0.40);
-  --mirror-bubble-shadow: 0 8px 20px rgba(12, 9, 23, 0.30), inset 0 1px rgba(255, 235, 240, 0.16);
+  --mirror-base: #211a29;
+  --mirror-header-fade: rgba(45, 23, 38, 0.80);
+  --mirror-side-veil: rgba(38, 21, 33, 0.44);
+  --mirror-side-veil-mid: rgba(38, 21, 33, 0.22);
+  --mirror-column-wash: linear-gradient(180deg, rgba(42, 22, 35, 0.10) 0%, rgba(42, 22, 35, 0.05) 46%, rgba(30, 20, 38, 0.16) 100%);
+  --mirror-footer-fade: rgba(34, 21, 36, 0.28);
+  --mirror-card-bg: linear-gradient(145deg, rgba(130, 74, 98, 0.91), rgba(74, 42, 66, 0.94));
+  --mirror-card-border: rgba(255, 198, 208, 0.48);
+  --mirror-card-border-focus: rgba(255, 221, 211, 0.84);
+  --mirror-card-shadow: 0 16px 42px rgba(18, 7, 16, 0.38), 0 2px 8px rgba(18, 7, 16, 0.18), inset 0 1px rgba(255, 229, 234, 0.16);
+  --mirror-focus-ring: rgba(244, 155, 178, 0.26);
+  --mirror-bubble-bg: linear-gradient(135deg, rgba(165, 92, 121, 0.90), rgba(98, 54, 86, 0.93));
+  --mirror-bubble-border: rgba(255, 199, 218, 0.42);
+  --mirror-bubble-shadow: 0 8px 20px rgba(22, 8, 19, 0.30), inset 0 1px rgba(255, 231, 238, 0.18);
   --mirror-bubble-text: #fff2ee;
-  --mirror-seat-fade: rgba(23, 21, 42, 0.30);
-  --mirror-sidebar-glow-1: rgba(241, 190, 190, 0.085);
-  --mirror-sidebar-glow-2: rgba(132, 124, 148, 0.08);
-  --mirror-sidebar-spark: rgba(255, 233, 242, 0.55);
-  --mirror-sidebar-edge: rgba(237, 203, 213, 0.18);
+  --mirror-seat-fade: rgba(35, 20, 34, 0.28);
+  --mirror-sidebar-glow-1: rgba(255, 190, 205, 0.085);
+  --mirror-sidebar-glow-2: rgba(230, 150, 170, 0.075);
+  --mirror-sidebar-spark: rgba(255, 231, 241, 0.55);
+  --mirror-sidebar-edge: rgba(248, 198, 213, 0.18);
 }
 
 /* While a conversation is open, the luminous pastel sky needs a quiet
@@ -155,12 +155,12 @@ body[${BODY_ATTR}][data-ds-dark-theme] {
    The empty/new-session hero skips this veil and shows the full wallpaper. */
 body[${BODY_ATTR}][data-ds-dark-theme] [class*='centerCol']:has([data-phase='active']),
 body[${BODY_ATTR}][data-ds-dark-theme] [class*='centerCol']:has([data-phase='settling']) {
-  --mirror-content-veil: linear-gradient(180deg, rgba(21, 18, 40, 0.62) 0%, rgba(21, 18, 40, 0.60) 52%, rgba(21, 18, 40, 0.46) 100%);
+  --mirror-content-veil: linear-gradient(180deg, rgba(45, 22, 35, 0.48) 0%, rgba(45, 22, 35, 0.46) 52%, rgba(36, 22, 38, 0.34) 100%);
 }
 
 body[${BODY_ATTR}][data-ds-dark-theme] [class*='centerCol'] [data-phase='active'],
 body[${BODY_ATTR}][data-ds-dark-theme] [class*='centerCol'] [data-phase='settling'] {
-  text-shadow: 0 1px 2px rgba(11, 10, 27, 0.82), 0 0 10px rgba(11, 10, 27, 0.42);
+  text-shadow: 0 1px 2px rgba(26, 8, 20, 0.86), 0 0 10px rgba(26, 8, 20, 0.48);
 }
 
 /* Conversation column: full-bleed artwork. The upper-left wash is a soft
@@ -189,8 +189,8 @@ body[${BODY_ATTR}] [class*='centerCol'] [data-phase='settling'] {
 }
 
 /* Sidebar: clear sea-blue in light mode. In dark mode it takes one uniform
-   twilight-mauve tone sampled from the new artwork's lavender dusk sky
-   (#847c94 family), darkened just enough to keep the cream labels crisp. */
+   dusty rose-mauve sampled from the new artwork's blush sky and flowers
+   (#c9acb4 family), deepened just enough to keep the cream labels crisp. */
 body[${BODY_ATTR}] [class*='sidebarCol'] {
   background-color: var(--dsw-specific-sidebar-fill);
   background-image:
@@ -203,9 +203,9 @@ body[${BODY_ATTR}] [class*='sidebarCol'] {
 }
 
 body[${BODY_ATTR}][data-ds-dark-theme] [class*='sidebarCol'] {
-  background-color: #4b3d57;
+  background-color: #5a3e4e;
   background-image:
-    linear-gradient(180deg, #4c3f59 0%, #4b3d57 48%, #493b54 100%),
+    linear-gradient(180deg, #5d4051 0%, #5a3e4e 48%, #543a48 100%),
     radial-gradient(110% 32% at 100% 0%, var(--mirror-sidebar-glow-1) 0%, transparent 74%),
     radial-gradient(90% 32% at 0% 100%, var(--mirror-sidebar-glow-2) 0%, transparent 76%),
     radial-gradient(circle at 87% 9%, var(--mirror-sidebar-spark) 0 1.2px, transparent 2.2px),
